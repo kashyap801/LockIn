@@ -1,0 +1,12 @@
+# Lock In — agent instructions
+- Read docs/design.md before planning. It is the source of truth. Section 15 overrides earlier sections where they conflict. If code must deviate, update the doc in the same change.
+- Environment: Ubuntu on WSL2. Use bash commands only, never PowerShell.
+- Stack: Next.js App Router, TypeScript strict, Tailwind + shadcn/ui, Supabase (auth + Postgres), Drizzle, zod, Vitest, Playwright. Package manager: pnpm.
+- lib/domain is pure: no imports from next, db, or network. Every domain change needs unit tests.
+- All mutations are server actions: requireUser() -> zod parse -> membership check -> transaction -> notify.
+- "Close before you change": check-in, excuse and amendment paths run closeMemberDays in the same transaction first.
+- A user may have at most 3 active pacts.
+- Never access tables from the browser. Never send raw coordinates to the server. Never log note or goal content.
+- Migrations are hand-written SQL in supabase/migrations; keep lib/db/schema.ts in sync.
+- Before finishing any task: pnpm typecheck && pnpm lint && pnpm test.
+- Keep it minimal: no new dependencies without a stated reason.
