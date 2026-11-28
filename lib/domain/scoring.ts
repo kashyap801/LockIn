@@ -1,0 +1,1 @@
+// Candidate matching score.
