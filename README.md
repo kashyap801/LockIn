@@ -1,34 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Lock In
 
-## Getting Started
+Privacy-first social accountability app (web/PWA). Phase 0 contains foundations only.
 
-First, run the development server:
+## Prerequisites
+
+- WSL2 with Ubuntu
+- Node.js LTS
+- pnpm (use the version in `packageManager` from `package.json`)
+- Docker Desktop with WSL2 integration enabled for Ubuntu
+
+## First-time setup
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+sudo env "PATH=$PATH" pnpm exec playwright install-deps chromium
+cp .env.example .env.local
+pnpm db:start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Fill `.env.local` with local values. `.env.example` contains placeholders only and is safe to commit.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Daily commands
 
-## Learn More
+```bash
+pnpm dev
+pnpm db:stop
+pnpm db:reset
+```
 
-To learn more about Next.js, take a look at the following resources:
+`pnpm dev` serves the app at http://localhost:3000. Local Supabase Studio is at http://127.0.0.1:54323.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Checks
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+pnpm typecheck
+pnpm lint
+pnpm test
+pnpm test:watch
+pnpm build
+pnpm test:e2e
+pnpm format
+```
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`pnpm test` runs the Vitest unit and integration projects. `pnpm test:e2e` runs the Playwright Chromium smoke test against `pnpm dev`.
